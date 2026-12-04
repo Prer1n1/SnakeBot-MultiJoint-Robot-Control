@@ -18,6 +18,15 @@ constraints, and wheeled locomotion.
 
 ![SnakeBot prototype](assets/robot_assembled.jpg)
 
+
+### Robot Demonstration Videos
+
+- [Physical Robot Demonstration 1](demo/demo.mp4)
+- [Physical Robot Demonstration 2](demo/demo2.mp4)
+
+[Additional demonstration media](demo/)
+
+
 ## Project Highlights
 
 - Eight MG995 servo actuators for body articulation.
