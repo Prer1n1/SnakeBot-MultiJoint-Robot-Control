@@ -138,9 +138,9 @@ implementation.
 
 ## Project Team
 
+- Prerana Pemmaraju
 - Anirudh Gudi
 - Harshini Murugadoss
-- Prerana Pemmaraju
 
 University of California, Riverside
 
