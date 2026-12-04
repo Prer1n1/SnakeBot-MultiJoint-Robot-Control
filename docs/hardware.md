@@ -1,162 +1,93 @@
 
 # Hardware and Electrical Architecture
 
-## 1. System Overview
+## System Specifications
 
-SnakeBot is a physical, snake-inspired articulated robot
-developed as part of the ME225 graduate robotics course
-at the University of California, Riverside.
+SnakeBot is a snake-inspired articulated robotic platform
+developed using servo-driven body articulation and
+DC motor-driven wheeled locomotion.
 
-The platform integrates eight servo motors for multi-axis
-body articulation and two DC motors for wheeled locomotion.
+| Component | Specification | Quantity |
+|---|---|---:|
+| Main controller | Raspberry Pi 4 | 1 |
+| Servo actuator | MG995 metal-gear servo | 8 |
+| Servo controller | PCA9685 PWM controller | 1 |
+| DC motor driver | L298N | 1 |
+| DC motors | Wheeled locomotion | 2 |
+| Mechanical structure | 3D-printed PLA links | Multiple |
 
-My contributions focused on the electrical and software
-subsystems, actuator integration, and hardware testing.
+## Electrical Architecture
 
-![Physical SnakeBot](../assets/robot_assembled.jpg)
-
-## 2. Hardware Components
-
-| Component | Quantity | Function |
-|---|---:|---|
-| Raspberry Pi 4 | 1 | Embedded control and command generation |
-| MG995 Servo Motors | 8 | Pitch and yaw articulation |
-| DC Motors | 2 | Wheeled locomotion |
-| PCA9685 | 1 | Multi-channel PWM servo control |
-| L298N | 1 | DC motor driver |
-| 3D-Printed PLA Links | Multiple | Articulated mechanical structure |
-
-## 3. System Architecture
+![Circuit diagram](../assets/circuit_diagram.png)
 
 ```mermaid
-flowchart TD
-    A[Raspberry Pi 4]
-    A -->|I2C| B[PCA9685 PWM Controller]
-    A -->|GPIO| C[L298N Motor Driver]
-    B --> D[8 MG995 Servo Motors]
+flowchart LR
+    A[Raspberry Pi 4] -->|I2C| B[PCA9685]
+    A -->|GPIO| C[L298N]
+    B -->|PWM| D[8 Servo Motors]
     C --> E[2 DC Motors]
-    D --> F[Pitch and Yaw Articulation]
-    E --> G[Wheeled Locomotion]
 ```
 
-## 4. Embedded Computing Platform
+The Raspberry Pi interfaces with two separate
+actuator subsystems:
 
-The Raspberry Pi 4 serves as the main computing
-and actuator command platform.
+- PCA9685 for servo position commands.
+- L298N for DC motor operation.
 
-Its responsibilities include:
+## Communication Interfaces
 
-- Generating servo position commands.
-- Enforcing software-defined joint-angle constraints.
-- Communicating with the PCA9685 through I2C.
-- Controlling DC motor operation through GPIO.
-- Supporting actuator initialization and testing.
+| Interface | Connected Components | Function |
+|---|---|---|
+| I2C | Raspberry Pi and PCA9685 | Servo controller communication |
+| PWM | PCA9685 and MG995 | Servo position signals |
+| GPIO | Raspberry Pi and L298N | DC motor control |
 
-## 5. Servo Motor Subsystem
+The servo motors use three-wire connections
+consisting of power, ground, and signal.
 
-Eight MG995 metal-gear servo motors provide body
-articulation across perpendicular rotational axes.
+The DC motors are connected to the L298N motor
+driver, which receives control signals from
+the Raspberry Pi.
 
-### Joint Configuration
+## Mechanical Configuration
+
+![Robot CAD](../assets/robot_cad.png)
+
+The robot consists of articulated links arranged
+around perpendicular rotational axes.
+
+The intermediate links incorporate pitch and
+yaw servo axes, while the first and last links
+contain the DC motor assemblies.
 
 ![Joint configuration](../assets/joint_configuration.png)
 
-The intermediate links use two perpendicular servo
-axes to enable:
+The perpendicular servo arrangement enables
+lateral and vertical articulation.
 
-- Yaw articulation for lateral body movement.
-- Pitch articulation for vertical link movement.
+The mechanical geometry determines the permitted
+range of motion of the individual joints.
 
-Although the servos have a nominal angular range
-of 180 degrees, the mechanical structure restricts
-the usable range of individual joints.
+## Physical Structure
 
-Software-defined angular constraints were introduced
-to keep commanded positions within permitted limits.
+![3D printed links](../assets/3d_printed_links.png)
 
-## 6. PCA9685 PWM Controller
+The structural components were fabricated using
+3D-printed PLA.
 
-The PCA9685 provides multiple PWM output channels
-for servo motor control.
+The first link houses the Raspberry Pi, actuator
+drivers, and battery assembly.
 
-The controller communicates with the Raspberry Pi
-through the I2C interface.
-
-The electrical interface includes:
-
-- SDA — Serial data.
-- SCL — Serial clock.
-- Power and ground connections.
-- Individual PWM signal channels.
-
-Each servo is connected through power, ground,
-and control signal connections.
-
-## 7. DC Motor Subsystem
-
-Two DC motors provide forward and backward
-locomotion through the robot's wheel assemblies.
-
-The L298N motor driver interfaces the DC motors
-with the Raspberry Pi.
-
-GPIO-based control supports:
-
-- Motor direction control.
-- Speed adjustment.
-- Forward and backward movement.
-
-## 8. Electrical Circuit Architecture
-
-![Electrical circuit diagram](../assets/circuit_diagram.png)
-
-The electrical system integrates the Raspberry Pi,
-PCA9685, L298N, servo actuators, DC motors, and
-their associated power connections.
-
-Actuator current draw and simultaneous motor
-operation were considered during physical testing.
-
-## 9. Mechanical Integration
-
-![Robot CAD model](../assets/robot_cad.png)
-
-The mechanical structure consists of articulated
-3D-printed PLA links.
-
-The perpendicular arrangement of the servo motors
-enables multi-axis movement between links.
-
-![3D-printed links](../assets/3d_printed_links.png)
-
-Mechanical CAD design and fabrication were handled
+Mechanical design and fabrication were completed
 by other members of the project team.
 
-My responsibilities focused on software, electrical
-integration, actuator interfacing, and testing.
+## Documentation Limitations
 
-## 10. Physical Hardware Integration
+The original circuit diagram is retained as project
+documentation. Exact pin assignments and electrical
+calibration parameters are currently unavailable.
 
-![Actuator testing](../assets/actuator_testing.jpg)
+## Related Documentation
 
-Hardware integration included:
-
-- Servo motor connections.
-- PWM controller configuration.
-- I2C communication.
-- GPIO-based motor driver integration.
-- Servo initialization.
-- Joint range-of-motion validation.
-- Motor speed and direction testing.
-
-## 11. Documentation Limitations
-
-This documentation is based on the original
-graduate project materials and physical prototype.
-
-The original source code, exact pin assignments,
-per-joint angular limits, and numerical electrical
-test measurements are currently unavailable.
-
-The circuit diagram documents the project
-architecture and is not a newly validated wiring guide.
+- [Control System](control_system.md)
+- [Physical Hardware Testing](testing.md)
