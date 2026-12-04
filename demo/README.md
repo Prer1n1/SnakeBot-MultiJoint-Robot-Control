@@ -2,7 +2,8 @@
 # Physical Robot Demonstration
 
 Original demonstration media from the SnakeBot
-graduate robotics project at UC Riverside.
+graduate robotics project at the University of
+California, Riverside.
 
 ## Physical Prototype
 
@@ -10,8 +11,13 @@ graduate robotics project at UC Riverside.
 
 ## Demonstration Videos
 
-- [Demonstration 1](snakebot_demo_01.mp4)
-- [Demonstration 2](snakebot_demo_02.mp4)
+The following videos document the original physical
+robot prototype.
+
+| Demonstration | Video |
+|---|---|
+| Physical Robot Demonstration 1 | [Watch Video](demo.mp4) |
+| Physical Robot Demonstration 2 | [Watch Video](demo2.mp4) |
 
 ## Demonstration Photograph
 
