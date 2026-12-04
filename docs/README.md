@@ -1,18 +1,17 @@
 
 # Engineering Documentation
 
-Technical documentation of the SnakeBot physical
-robotic platform.
+Technical documentation for the SnakeBot physical
+robotic platform developed at UC Riverside.
 
-## Documentation Scope
+| Document | Scope |
+|---|---|
+| [Hardware Architecture](hardware.md) | Components, electrical architecture, and communication interfaces |
+| [Control System](control_system.md) | Joint position commands, motion constraints, and actuator control |
+| [Physical Testing](testing.md) | Original actuator testing and hardware validation |
 
-- Hardware architecture
-- Electrical system integration
-- Joint-space position commands
-- Software-enforced joint-angle limits
-- PWM-based actuator control
-- Physical hardware testing
-- Individual project contributions
+## Additional Resources
 
-Based on the original ME225 graduate robotics
-project at the University of California, Riverside.
+- [Project Overview](../README.md)
+- [Project Assets](../assets/)
+- [Physical Demonstration](../demo/)
